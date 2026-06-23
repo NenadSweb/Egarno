@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGARNO d.o.o — Poslovni softver za mala i srednja preduzeća</title>
+<meta name="description" content="Egarno d.o.o, Novi Sad — poslovni softver, ERP, mobilna prodaja, magacinsko poslovanje, maloprodaja, CRM i B2B portali, mrežna infrastruktura i bezbednost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1528;
+    --ink-2:#16203A;
+    --ink-3:#0A0F1E;
+    --paper:#FAF9F6;
+    --paper-2:#EEF0F5;
+    --accent:#2E6BE6;
+    --accent-deep:#1C4FBF;
+    --gold:#E2A23B;
+    --gold-soft:#F3D9A6;
+    --on-dark:#E8EBF3;
+    --on-dark-mut:#93A0BC;
+    --on-light:#19223A;
+    --on-light-mut:#5B677F;
+    --line-dark:rgba(255,255,255,.10);
+    --line-light:rgba(14,21,40,.12);
+    --maxw:1180px;
+    --r:14px;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,sans-serif;
+    --mono:'Space Mono','JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--on-light);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--display);line-height:1.1;letter-spacing:-.02em;font-weight:600}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--accent);font-weight:700;
+  }
+  .eyebrow.gold{color:var(--gold)}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,21,40,.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    height:70px;color:var(--on-dark);
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:700;font-size:1.18rem;letter-spacing:-.01em}
+  .brand .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-deep));
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:1rem;
+    box-shadow:0 6px 18px rgba(46,107,230,.35);
+  }
+  .brand small{color:var(--on-dark-mut);font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;display:block;margin-top:-2px}
+  nav.main{display:flex;align-items:center;gap:28px}
+  nav.main a{color:var(--on-dark-mut);font-size:.93rem;font-weight:500;transition:color .2s}
+  nav.main a:hover{color:var(--on-dark)}
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent);color:#fff;padding:9px 16px;border-radius:10px;
+    font-weight:600;font-size:.9rem;transition:transform .2s,box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(46,107,230,.4);color:#fff}
+  .burger{display:none;background:none;border:0;color:var(--on-dark);cursor:pointer;padding:6px}
+  .burger svg{display:block}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 600px at 85% -10%,rgba(46,107,230,.22),transparent 60%),
+      radial-gradient(800px 500px at 5% 110%,rgba(226,162,59,.12),transparent 55%),
+      var(--ink);
+    color:var(--on-dark);
+    padding:78px 0 96px;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line-dark) 1px,transparent 1px),linear-gradient(90deg,var(--line-dark) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:radial-gradient(900px 500px at 70% 20%,#000,transparent 75%);
+    opacity:.5;pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;
+    position:relative;z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem,5vw,3.7rem);font-weight:700;margin:18px 0 20px;
+    letter-spacing:-.03em;
+  }
+  .hero h1 .hl{color:var(--gold)}
+  .hero p.lead{font-size:1.13rem;color:var(--on-dark-mut);max-width:30em;margin-bottom:30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:13px 22px;border-radius:11px;font-weight:600;font-size:.97rem;
+    transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 26px rgba(46,107,230,.36)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(46,107,230,.5);color:#fff}
+  .btn-ghost{background:transparent;color:var(--on-dark);border-color:var(--line-dark)}
+  .btn-ghost:hover{border-color:var(--on-dark-mut);transform:translateY(-2px)}
+  .hero-meta{display:flex;gap:30px;margin-top:38px;flex-wrap:wrap}
+  .hero-meta .item .n{font-family:var(--display);font-size:1.7rem;font-weight:700;color:#fff}
+  .hero-meta .item .l{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-mut)}
+
+  /* ---------- HERO VISUAL : control panel ---------- */
+  .panel{
+    background:linear-gradient(180deg,var(--ink-2),#111a30);
+    border:1px solid var(--line-dark);border-radius:16px;
+    box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden;
+  }
+  .panel-top{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line-dark);background:rgba(255,255,255,.02)}
+  .panel-top .dot{width:11px;height:11px;border-radius:50%;background:#33405e}
+  .panel-top .dot:nth-child(1){background:#e2603b}
+  .panel-top .dot:nth-child(2){background:var(--gold)}
+  .panel-top .dot:nth-child(3){background:#3bb46a}
+  .panel-top .title{margin-left:8px;font-family:var(--mono);font-size:.72rem;color:var(--on-dark-mut);letter-spacing:.08em}
+  .panel-top .live{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.66rem;color:#3bb46a}
+  .panel-top .live i{width:7px;height:7px;border-radius:50%;background:#3bb46a;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(59,180,106,.5)}50%{opacity:.5;box-shadow:0 0 0 6px rgba(59,180,106,0)}}
+  .panel-body{display:grid;grid-template-columns:128px 1fr;min-height:300px}
+  .panel-side{border-right:1px solid var(--line-dark);padding:14px 12px;display:flex;flex-direction:column;gap:5px}
+  .panel-side .mod{
+    font-family:var(--mono);font-size:.72rem;color:var(--on-dark-mut);
+    padding:7px 9px;border-radius:7px;display:flex;align-items:center;gap:8px;transition:background .3s,color .3s;
+  }
+  .panel-side .mod::before{content:"";width:6px;height:6px;border-radius:2px;background:#33405e}
+  .panel-side .mod.active{background:rgba(46,107,230,.16);color:#fff}
+  .panel-side .mod.active::before{background:var(--accent)}
+  .panel-main{padding:18px}
+  .stat-row{display:flex;gap:12px;margin-bottom:18px}
+  .stat-card{flex:1;background:rgba(255,255,255,.03);border:1px solid var(--line-dark);border-radius:10px;padding:11px 12px}
+  .stat-card .k{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--on-dark-mut)}
+  .stat-card .v{font-family:var(--display);font-weight:700;font-size:1.25rem;color:#fff;margin-top:3px}
+  .stat-card .v.up{color:#3bb46a;font-size:.82rem}
+  .chart{display:flex;align-items:flex-end;gap:9px;height:108px;padding:10px 4px 0;border-top:1px solid var(--line-dark)}
+  .chart .bar{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--accent),rgba(46,107,230,.25));height:var(--h);transform-origin:bottom;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+  .chart .bar.g{background:linear-gradient(180deg,var(--gold),rgba(226,162,59,.2))}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+  /* ---------- SECTION BASICS ---------- */
+  section{padding:88px 0;scroll-margin-top:78px}
+  .sec-head{max-width:640px;margin-bottom:48px}
+  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:14px 0 14px;font-weight:700}
+  .sec-head p{color:var(--on-light-mut);font-size:1.06rem}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:54px;align-items:start}
+  .about-grid p{color:var(--on-light-mut);margin-bottom:16px;font-size:1.04rem}
+  .about-grid p strong{color:var(--on-light)}
+  .pillars{display:flex;flex-direction:column;gap:14px}
+  .pillar{
+    display:flex;gap:14px;padding:18px;border:1px solid var(--line-light);border-radius:var(--r);
+    background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .pillar:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(14,21,40,.09);border-color:transparent}
+  .pillar .ic{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(46,107,230,.1);color:var(--accent)}
+  .pillar h4{font-size:1.02rem;margin-bottom:3px}
+  .pillar p{font-size:.92rem;color:var(--on-light-mut);margin:0}
+
+  /* ---------- SOLUTIONS (signature index) ---------- */
+  .solutions{background:var(--ink);color:var(--on-dark)}
+  .solutions .sec-head h2{color:#fff}
+  .solutions .sec-head p{color:var(--on-dark-mut)}
+  .sol-list{border-top:1px solid var(--line-dark)}
+  .sol{
+    display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;
+    padding:26px 8px;border-bottom:1px solid var(--line-dark);
+    transition:background .3s,padding .3s;cursor:default;position:relative;
+  }
+  .sol:hover{background:rgba(255,255,255,.03);padding-left:18px}
+  .sol .sol-ic{
+    width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+    background:rgba(46,107,230,.12);color:var(--accent);border:1px solid rgba(46,107,230,.22);
+    transition:background .3s,color .3s,border-color .3s,transform .3s;
+  }
+  .sol:hover .sol-ic{background:rgba(226,162,59,.14);color:var(--gold);border-color:rgba(226,162,59,.35);transform:translateY(-2px)}
+  .sol .body h3{font-size:1.32rem;font-weight:600;margin-bottom:5px}
+  .sol .body p{color:var(--on-dark-mut);font-size:.97rem;max-width:48em}
+  .sol .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-mut);border:1px solid var(--line-dark);padding:5px 11px;border-radius:99px;white-space:nowrap}
+  .sol:hover .tag{color:var(--gold);border-color:rgba(226,162,59,.4)}
+
+  /* ---------- PARTNERS ---------- */
+  .partners{background:var(--paper-2)}
+  .part-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .part-card{
+    background:var(--ink);color:var(--on-dark);border-radius:18px;padding:34px;
+    position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;
+  }
+  .part-card:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(14,21,40,.22)}
+  .part-card::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;right:-60px;top:-60px;background:radial-gradient(circle,rgba(46,107,230,.35),transparent 70%)}
+  .part-card.b::before{background:radial-gradient(circle,rgba(226,162,59,.32),transparent 70%)}
+  .part-card .kind{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);position:relative}
+  .part-logo{
+    position:relative;display:inline-flex;align-items:center;gap:9px;
+    background:#fff;border-radius:11px;padding:11px 16px;margin:14px 0 4px;
+    box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .25s,box-shadow .25s;
+  }
+  .part-logo:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.36)}
+  .lt{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1;font-size:1.35rem}
+  .lt .reg{font-size:.6em;vertical-align:super;font-weight:600;opacity:.7}
+  .lt-ruckus{color:#0B0B0B}
+  .lt-ruckus b{color:#E03A1B;font-weight:700}
+  .lt-fortinet{color:#E5231B}
+  .lt-sub{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#6A748B;margin-top:3px;display:block}
+  .part-logo .logo-mark{flex:none;display:grid;place-items:center}
+  .part-card h3{font-size:1.7rem;margin:14px 0 12px;position:relative}
+  .part-card h3 a{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+  .part-card h3 a:hover{color:var(--gold)}
+  .part-card h3 a .ext{opacity:.6;transition:transform .2s,opacity .2s}
+  .part-card h3 a:hover .ext{opacity:1;transform:translate(2px,-2px)}
+  .part-card p{color:var(--on-dark-mut);position:relative;font-size:1rem}
+  .part-card .feats{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:9px;position:relative}
+  .part-card .feats li{display:flex;gap:10px;align-items:flex-start;font-size:.94rem;color:var(--on-dark)}
+  .part-card .feats li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:5px;background:rgba(46,107,230,.2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232E6BE6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center}
+
+  /* ---------- B2B HIGHLIGHT ---------- */
+  .b2b{background:var(--paper)}
+  .b2b-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:54px;align-items:center}
+  .b2b-grid .copy h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin:14px 0 16px}
+  .b2b-grid .copy p{color:var(--on-light-mut);font-size:1.05rem;margin-bottom:14px}
+  .benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .benefit{background:#fff;border:1px solid var(--line-light);border-radius:12px;padding:16px 16px}
+  .benefit .b-ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:rgba(226,162,59,.14);color:var(--gold);margin-bottom:10px}
+  .benefit p{font-size:.92rem;color:var(--on-light);margin:0;font-weight:500;line-height:1.4}
+
+  /* ---------- CLIENTS ---------- */
+  .clients{background:var(--ink-3);color:var(--on-dark)}
+  .clients .sec-head{margin-bottom:30px}
+  .clients .sec-head h2{color:#fff}
+  .clients .sec-head p{color:var(--on-dark-mut)}
+  .client-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+  .client-tile{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    background:#fff;border:1px solid rgba(255,255,255,.08);border-radius:14px;
+    padding:22px 16px 16px;min-height:118px;position:relative;
+    transition:transform .22s,box-shadow .22s;text-align:center;
+  }
+  a.client-tile{cursor:pointer}
+  a.client-tile:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,0,0,.4)}
+  div.client-tile{cursor:default}
+  .client-tile .plate{height:42px;display:flex;align-items:center;justify-content:center;width:100%}
+  .client-tile img.logo-img{max-height:42px;max-width:130px;width:auto;object-fit:contain;display:block}
+  .client-tile .mono{
+    width:46px;height:46px;border-radius:11px;display:grid;place-items:center;
+    font-family:var(--display);font-weight:700;font-size:1.05rem;color:#fff;letter-spacing:-.02em;
+  }
+  .client-tile .nm{font-size:.82rem;font-weight:600;color:#3A4660;line-height:1.2}
+  .client-tile .ext{position:absolute;top:10px;right:10px;opacity:0;transition:opacity .2s,transform .2s;color:#9AA6BF}
+  a.client-tile:hover .ext{opacity:1;transform:translate(1px,-1px)}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--paper-2)}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:start}
+  .contact .info h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin:14px 0 16px}
+  .contact .info>p{color:var(--on-light-mut);margin-bottom:26px;font-size:1.05rem}
+  .info-line{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+  .info-line .ic{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#fff;border:1px solid var(--line-light);color:var(--accent)}
+  .info-line .t .lab{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--on-light-mut)}
+  .info-line .t .val{font-weight:600;color:var(--on-light)}
+  .info-line .t a{color:var(--on-light);font-weight:600}
+  .info-line .t a:hover{color:var(--accent)}
+  form{background:#fff;border:1px solid var(--line-light);border-radius:18px;padding:28px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--on-light-mut);margin-bottom:7px}
+  .field input,.field textarea{
+    width:100%;border:1px solid var(--line-light);border-radius:10px;
+    padding:12px 14px;font-family:var(--body);font-size:.97rem;color:var(--on-light);background:var(--paper);transition:border-color .2s,box-shadow .2s;
+  }
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,107,230,.14);background:#fff}
+  .field textarea{resize:vertical;min-height:120px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form .btn-primary{width:100%;justify-content:center;margin-top:6px}
+  .form-note{font-size:.8rem;color:var(--on-light-mut);margin-top:12px;text-align:center}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--on-dark);padding:62px 0 28px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line-dark)}
+  .foot-col h5{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .foot-col p,.foot-col a{color:var(--on-dark-mut);font-size:.93rem;display:block;margin-bottom:8px}
+  .foot-col a:hover{color:#fff}
+  .foot-brand{display:flex;align-items:center;gap:11px;margin-bottom:14px;font-family:var(--display);font-weight:700;font-size:1.2rem}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;flex-wrap:wrap;gap:10px}
+  .foot-bottom p{color:var(--on-dark-mut);font-size:.84rem}
+  .foot-bottom .made{font-family:var(--mono);font-size:.72rem;color:#55617e}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:920px){
+    .hero-grid,.about-grid,.b2b-grid,.contact-grid,.part-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .hero-visual{order:-1}
+    nav.main{display:none}
+    .burger{display:block}
+    nav.main.open{
+      display:flex;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--ink);border-bottom:1px solid var(--line-dark);padding:8px 24px 18px;
+    }
+    nav.main.open a{padding:11px 0;border-bottom:1px solid var(--line-dark)}
+    nav.main.open .nav-cta{margin-top:10px;justify-content:center}
+  }
+  @media(max-width:620px){
+    section{padding:60px 0}
+    .hero{padding:54px 0 64px}
+    .benefits,.row2,.foot-grid{grid-template-columns:1fr}
+    .sol{grid-template-columns:52px 1fr;gap:14px}
+    .sol .tag{display:none}
+    .hero-meta{gap:22px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap topbar">
+    <a href="#top" class="brand">
+      <span class="mark">EG</span>
+      <span>EGARNO<small>POSLOVNI SOFTVER</small></span>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#onama">O nama</a>
+      <a href="#resenja">Rešenja</a>
+      <a href="#partneri">Partneri</a>
+      <a href="#klijenti">Klijenti</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="tel:+381212705997" class="nav-cta">+381 21 27 05 997</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Meni">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Poslovni softver · Novi Sad</span>
+      <h1>Softver koji <span class="hl">vodi vaše poslovanje</span>, a ne obrnuto.</h1>
+      <p class="lead">Od ERP-a i mobilne prodaje do magacina, maloprodaje i B2B portala — gradimo funkcionalna rešenja koja su jednostavna za rad, usklađena sa propisima i prilagođena vašem preduzeću.</p>
+      <div class="hero-actions">
+        <a href="#kontakt" class="btn btn-primary">Zakažite razgovor →</a>
+        <a href="#resenja" class="btn btn-ghost">Pogledajte rešenja</a>
+      </div>
+      <div class="hero-meta">
+        <div class="item"><div class="n">40+</div><div class="l">Zadovoljnih klijenata</div></div>
+        <div class="item"><div class="n">6</div><div class="l">Poslovnih rešenja</div></div>
+        <div class="item"><div class="n">Realtime</div><div class="l">Povezano sa ERP-om</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="panel">
+        <div class="panel-top">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="title">egarno-os · komercijala</span>
+          <span class="live"><i></i>UŽIVO</span>
+        </div>
+        <div class="panel-body">
+          <div class="panel-side">
+            <div class="mod active">Prodaja</div>
+            <div class="mod">Magacin</div>
+            <div class="mod">Maloprodaja</div>
+            <div class="mod">B2B portal</div>
+            <div class="mod">CRM</div>
+            <div class="mod">Nalozi</div>
+          </div>
+          <div class="panel-main">
+            <div class="stat-row">
+              <div class="stat-card"><div class="k">Porudžbine danas</div><div class="v">128</div></div>
+              <div class="stat-card"><div class="k">Naplata</div><div class="v">94%</div></div>
+              <div class="stat-card"><div class="k">Trend</div><div class="v up">▲ 12.4%</div></div>
+            </div>
+            <div class="chart">
+              <span class="bar" style="--h:48%"></span>
+              <span class="bar" style="--h:66%"></span>
+              <span class="bar" style="--h:40%"></span>
+              <span class="bar g" style="--h:82%"></span>
+              <span class="bar" style="--h:58%"></span>
+              <span class="bar" style="--h:73%"></span>
+              <span class="bar" style="--h:90%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="onama">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow">O nama</span>
+        <h2 style="font-size:clamp(1.8rem,3.4vw,2.5rem);margin:14px 0 18px">Tehnologija u službi vašeg poslovanja.</h2>
+        <p>EGARNO d.o.o. pruža podršku za uspešno i efikasno vođenje preduzeća svih veličina i delatnosti, posredstvom poslovnih informacionih tehnologija.</p>
+        <p>Dugogodišnjim radom u oblastima poslovnih softvera, mobilnih i desktop aplikacija, umrežavanja i B2B/B2C poslovanja, naš tim se izdvojio <strong>kvalitetom, iskustvom i poverenjem</strong> velikog broja zadovoljnih klijenata.</p>
+        <p>Objedinjenom ponudom pokrivamo sve informacione potrebe kompanije: evidenciju i kontrolu poslovnih procesa, internu i eksternu komunikaciju, izveštaje i analize.</p>
+      </div>
+      <div class="pillars reveal">
+        <div class="pillar">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <div><h4>Objedinjena rešenja</h4><p>Svi procesi na jednom mestu, međusobno povezani i sinhronizovani u realnom vremenu.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div><h4>Usklađeno sa propisima</h4><p>Funkcionalna i jednostavna rešenja, uvek usklađena sa aktuelnim zakonskim okvirom.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div><h4>Prilagodljivo vama</h4><p>Otvoreno za prilagođavanje svim specifičnostima vašeg poslovanja, bez kompromisa.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions" id="resenja">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow gold">Naša rešenja</span>
+      <h2>Jedan tim, ceo vaš poslovni sistem.</h2>
+      <p>Šest povezanih rešenja koja pokrivaju put robe i informacija — od porudžbine na terenu do izveštaja u centrali.</p>
+    </div>
+    <div class="sol-list reveal">
+      <div class="sol">
+        <div class="sol-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+        <div class="body"><h3>Pantheon ERP</h3><p>Implementacija, obuka korisnika i kontinuirana podrška u korišćenju ERP sistema — temelj vašeg poslovanja.</p></div>
+        <div class="tag">ERP</div>
+      </div>
+      <div class="sol">
+        <div class="sol-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12" y2="18"/></svg></div>
+        <div class="body"><h3>eKomercijalista</h3><p>Poručivanje robe na terenu i praćenje prodaje preko mobilnih uređaja, povezano direktno sa centralom.</p></div>
+        <div class="tag">Mobilna prodaja</div>
+      </div>
+      <div class="sol">
+        <div class="sol-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+        <div class="body"><h3>eWarehouse</h3><p>Savremeno programsko rešenje za magacinsko poslovanje — prijem, smeštaj, otprema i kontrola zaliha.</p></div>
+        <div class="tag">WMS</div>
+      </div>
+      <div class="sol">
+        <div class="sol-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.4"/><circle cx="19" cy="21" r="1.4"/><path d="M2.5 3h2l2.2 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L23 7H6"/></svg></div>
+        <div class="body"><h3>EG Maloprodaja</h3><p>Aplikacija za maloprodaju i POS — brz rad na kasi i potpuna evidencija prometa.</p></div>
+        <div class="tag">Maloprodaja</div>
+      </div>
+      <div class="sol">
+        <div class="sol-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="body"><h3>CRM &amp; B2B</h3><p>Izrada CRM sistema i B2B portala za bolju komunikaciju sa kupcima i partnerima.</p></div>
+        <div class="tag">Portali</div>
+      </div>
+      <div class="sol">
+        <div class="sol-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20V9l5 4V9l5 4V9l5 4v7"/><path d="M4 9 3 4h2l1 5"/></svg></div>
+        <div class="body"><h3>E factory</h3><p>Aplikacija za evidenciju radnih naloga i praćenje proizvodnih procesa.</p></div>
+        <div class="tag">Proizvodnja</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" id="partneri">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Partnerstva</span>
+      <h2>Pouzdana mreža i bezbednost.</h2>
+      <p>Pored softvera, isporučujemo i infrastrukturu na kojoj vaše poslovanje stoji — bežične mreže i zaštitu.</p>
+    </div>
+    <div class="part-grid">
+      <div class="part-card reveal">
+        <span class="kind">Mrežna infrastruktura</span>
+        <a class="part-logo" href="https://www.ruckusnetworks.com" target="_blank" rel="noopener" aria-label="RUCKUS Networks">
+          <span class="logo-mark">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E03A1B" stroke-width="2" stroke-linecap="round"><path d="M5 13a9 9 0 0 1 14 0"/><path d="M8.5 16.5a4.5 4.5 0 0 1 7 0"/><circle cx="12" cy="20" r="1.4" fill="#E03A1B" stroke="none"/></svg>
+          </span>
+          <span><span class="lt lt-ruckus">R<b>U</b>CKUS</span><span class="lt-sub">Networks</span></span>
+        </a>
+        <h3><a href="https://www.ruckusnetworks.com" target="_blank" rel="noopener">Ruckus Wi-Fi <svg class="ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></h3>
+        <p>Unutrašnje, spoljašnje i specijalne pristupne tačke koje isporučuju superiorne i stabilne veze u svakom okruženju.</p>
+        <ul class="feats">
+          <li>Pokrivenost i kod velikog broja korisnika</li>
+          <li>Rad u uslovima nepovoljnim za Wi-Fi signal</li>
+          <li>Pun protok i pouzdan pristup, unutra i napolju</li>
+        </ul>
+      </div>
+      <div class="part-card b reveal">
+        <span class="kind">Bezbednost</span>
+        <a class="part-logo" href="https://www.fortinet.com" target="_blank" rel="noopener" aria-label="Fortinet">
+          <span class="logo-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#E5231B"><path d="M12 2 4 5v6c0 5 3.4 8.3 8 11 4.6-2.7 8-6 8-11V5l-8-3z"/></svg>
+          </span>
+          <span><span class="lt lt-fortinet">Fortinet</span><span class="lt-sub">Security Fabric</span></span>
+        </a>
+        <h3><a href="https://www.fortinet.com" target="_blank" rel="noopener">Fortinet Security <svg class="ext" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></a></h3>
+        <p>Najviši nivo zaštite od bezbednosnih pretnji i potpuna vidljivost komunikacija, bez obzira na lokaciju ili oblik infrastrukture.</p>
+        <ul class="feats">
+          <li>Nagrađivani Next-Generation Firewall (NGFW)</li>
+          <li>Vidljivost problematičnih komunikacija</li>
+          <li>Širok skup dodatnih sigurnosnih alata</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B2B HIGHLIGHT -->
+<section class="b2b">
+  <div class="wrap">
+    <div class="b2b-grid">
+      <div class="copy reveal">
+        <span class="eyebrow gold">Izdvajamo · B2B Komercijala</span>
+        <h2>Mobilna prodaja bez papira, u realnom vremenu.</h2>
+        <p>Sistem koji kupcima omogućava da sami trebuju i poručuju robu — preko web portala ili Android aplikacije, u nekoliko klikova, bilo kad i bilo gde.</p>
+        <p>Direktno povezan sa ERP bazom, pa su sve informacije najsvežije, a svaka promena se odmah oslikava u sistemu. Idealan za veleprodaju i distribuciju.</p>
+      </div>
+      <div class="benefits reveal">
+        <div class="benefit"><div class="b-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><p>Tačnije kreiranje ponuda i porudžbina</p></div>
+        <div class="benefit"><div class="b-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><p>Bolja naplata, manje neplaćenih računa</p></div>
+        <div class="benefit"><div class="b-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p>Bolja veza centrale i terena</p></div>
+        <div class="benefit"><div class="b-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><p>Praćenje statusa i roka isporuke</p></div>
+        <div class="benefit"><div class="b-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p>Uvid u finansijsko stanje kupaca</p></div>
+        <div class="benefit"><div class="b-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></div><p>100% bez papira</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients" id="klijenti">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow gold">Naši klijenti</span>
+      <h2>Veruje nam preko 40 kompanija.</h2>
+      <p>Od proizvodnje i distribucije do maloprodaje i usluga — širom Srbije i regiona.</p>
+    </div>
+    <div class="client-grid reveal" id="clientGrid"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="info reveal">
+        <span class="eyebrow">Kontakt</span>
+        <h2>Hajde da popričamo o vašem poslovanju.</h2>
+        <p>Želite da saznate više? Pozovite nas ili pošaljite poruku — javljamo se čim budemo mogli.</p>
+        <div class="info-line">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="t"><div class="lab">Adresa</div><div class="val">Aranj Janoša 13, 21000 Novi Sad, Srbija</div></div>
+        </div>
+        <div class="info-line">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="t"><div class="lab">Telefon</div><div class="val"><a href="tel:+381212705997">+381 21 27 05 997</a> · <a href="tel:+381603540402">+381 60 354 04 02</a></div></div>
+        </div>
+        <div class="info-line">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="t"><div class="lab">Email</div><div class="val"><a href="mailto:office@egarno.rs">office@egarno.rs</a></div></div>
+        </div>
+        <div class="info-line">
+          <div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="t"><div class="lab">Radno vreme</div><div class="val">Radnim danom, 8–16h</div></div>
+        </div>
+      </div>
+
+      <form id="contactForm" class="reveal">
+        <div class="field">
+          <label for="ime">Ime i prezime</label>
+          <input id="ime" name="ime" type="text" placeholder="Vaše ime" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="vi@firma.rs" required>
+          </div>
+          <div class="field">
+            <label for="naslov">Naslov</label>
+            <input id="naslov" name="naslov" type="text" placeholder="Tema poruke" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="poruka">Poruka</label>
+          <textarea id="poruka" name="poruka" placeholder="Kako možemo da pomognemo?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Pošaljite poruku →</button>
+        <p class="form-note">Poruka se otvara u vašem email programu, spremna za slanje.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand"><span class="mark" style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-deep));display:grid;place-items:center;color:#fff;font-size:.9rem">EG</span> EGARNO d.o.o.</div>
+        <p>Dugogodišnjim radom na poljima poslovnih softvera, mobilnih i desktop aplikacija, umrežavanja i B2B/B2C poslovanja, izdvojili smo se kvalitetom i iskustvom.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Kontakt</h5>
+        <p>Aranj Janoša 13<br>21000 Novi Sad, Srbija</p>
+        <a href="tel:+381212705997">+381 21 27 05 997</a>
+        <a href="tel:+381603540402">+381 60 354 04 02</a>
+        <a href="mailto:office@egarno.rs">office@egarno.rs</a>
+      </div>
+      <div class="foot-col">
+        <h5>Treba vam pomoć?</h5>
+        <p>Za savet ili podršku u vezi poslovnog softvera Pantheon, javite nam se radnim danom od 8 do 16h.</p>
+        <a href="#resenja">Naša rešenja</a>
+        <a href="#kontakt">Pošaljite upit</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span id="yr"></span> EGARNO d.o.o. — Sva prava zadržana.</p>
+      <p class="made">Redizajn · koncept</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // mobile nav
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // client logo wall — reads real logos from the local "logos/" folder,
+  // falls back to a monogram tile when the file is not present yet.
+  const clients = [
+    {n:"Patent Co", slug:"patent-co", u:"https://www.patent-co.com"},
+    {n:"Galens", slug:"galens", u:"https://galens.rs"},
+    {n:"Aptiv", slug:"aptiv", u:"https://www.aptiv.com"},
+    {n:"Toyo Tires", slug:"toyo-tires", u:"https://www.toyotires.com"},
+    {n:"Gilbarco Acis", slug:"gilbarco", u:"https://www.gilbarco.com"},
+    {n:"Boreal", slug:"boreal"},{n:"Premtec", slug:"premtec"},{n:"Niva", slug:"niva"},
+    {n:"Zgop", slug:"zgop"},{n:"Kerametal", slug:"kerametal"},{n:"Neofyton", slug:"neofyton"},
+    {n:"Promist", slug:"promist"},{n:"Vox Electronics", slug:"vox-electronics"},
+    {n:"Enterijer Janković", slug:"enterijer-jankovic"},{n:"Agrocesla", slug:"agrocesla"},
+    {n:"Altom", slug:"altom"},{n:"Eco-Recycling", slug:"eco-recycling"},
+    {n:"Emerald Hill", slug:"emerald-hill"},{n:"Bomar", slug:"bomar"},{n:"CPL", slug:"cpl"},
+    {n:"Vega", slug:"vega"},{n:"Best izgradnja", slug:"best-izgradnja"},{n:"Edufarm", slug:"edufarm"},
+    {n:"Eksino", slug:"eksino"},{n:"Esotron", slug:"esotron"},{n:"Bulevar Company", slug:"bulevar"},
+    {n:"GAT", slug:"gat"},{n:"Pile", slug:"pile"},{n:"Agropanonka", slug:"agropanonka"},
+    {n:"Lučar", slug:"lucar"},{n:"Prezident", slug:"prezident"},{n:"Ivox", slug:"ivox"},
+    {n:"Frezal", slug:"frezal"},{n:"Unistil", slug:"unistil"},{n:"Diva voda", slug:"diva-voda"},
+    {n:"Berić satovi", slug:"beric"}
+  ];
+  const palette = ["#2E6BE6","#E2A23B","#3BB46A","#9B6BE6","#E0603B","#2BA6C0","#D24B7A","#5A77A8"];
+  function initials(name){
+    const w = name.replace(/[^\p{L}\s]/gu,' ').split(/\s+/).filter(Boolean);
+    return (w.length>1 ? w[0][0]+w[1][0] : name.slice(0,2)).toUpperCase();
+  }
+  const cg = document.getElementById('clientGrid');
+  clients.forEach((c,i)=>{
+    const linked = !!c.u;
+    const el = document.createElement(linked ? 'a' : 'div');
+    el.className = 'client-tile';
+    if(linked){ el.href=c.u; el.target='_blank'; el.rel='noopener'; el.title=c.n+' — zvanični sajt'; }
+
+    // logo image: try .svg, then .png inside logos/, then monogram fallback
+    const col = palette[i % palette.length];
+    const monogram = '<span class="mono" style="background:linear-gradient(135deg,'+col+',rgba(0,0,0,.25))">'+initials(c.n)+'</span>';
+    const plate = document.createElement('div');
+    plate.className = 'plate';
+    const img = document.createElement('img');
+    img.className = 'logo-img';
+    img.alt = c.n + ' logo';
+    img.loading = 'lazy';
+    img.dataset.step = '0';
+    const sources = ['logos/'+c.slug+'.svg','logos/'+c.slug+'.png'];
+    img.src = sources[0];
+    img.onerror = function(){
+      const s = parseInt(this.dataset.step,10)+1;
+      if(s < sources.length){ this.dataset.step=s; this.src=sources[s]; }
+      else { plate.innerHTML = monogram; }   // no logo file yet -> show monogram
+    };
+    plate.appendChild(img);
+    el.appendChild(plate);
+
+    el.insertAdjacentHTML('beforeend',
+      '<span class="nm">'+c.n+'</span>'+
+      (linked ? '<svg class="ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>' : '')
+    );
+    cg.appendChild(el);
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // bar animation stagger
+  document.querySelectorAll('.chart .bar').forEach((b,i)=>{ b.style.animationDelay=(i*0.09)+'s'; });
+
+  // contact form -> mailto
+  document.getElementById('contactForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const ime = encodeURIComponent(this.ime.value);
+    const email = encodeURIComponent(this.email.value);
+    const naslov = encodeURIComponent(this.naslov.value);
+    const poruka = encodeURIComponent(this.poruka.value + "\n\n— " + this.ime.value + " (" + this.email.value + ")");
+    window.location.href = "mailto:office@egarno.rs?subject=" + naslov + "&body=" + poruka;
+  });
+</script>
+</body>
+</html>
